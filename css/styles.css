@@ -1,0 +1,172 @@
+/* --- Fuente elegante desde Google Fonts --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;900&display=swap');
+
+/* --- Reset básico --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* --- Fondo principal --- */
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    font-family: 'Poppins', sans-serif;
+    color: #eee;
+    text-align: center;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Fondo animado */
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Textura estrellada */
+body::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: url("https://www.transparenttextures.com/patterns/stardust.png");
+    opacity: 0.12;
+    z-index: -2;
+}
+
+/* Contenedor por encima del fondo */
+.container {
+    position: relative;
+    z-index: 2;
+}
+
+/* --- Pétalos amarillos --- */
+.petal {
+    position: absolute;
+    top: -50px;
+    font-size: 1.8rem;
+    color: #fddd25;
+    text-shadow: 0 0 10px #ffcc00, 0 0 20px #ffaa00;
+    pointer-events: none;
+    user-select: none;
+    z-index: 999;
+}
+
+/* Título (Hola!) */
+.greetings {
+    font-size: 6rem;
+    font-weight: 900;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 1.5s ease forwards;
+    animation-delay: 0.3s;
+}
+
+/* Glow de las letras */
+.greetings > span {
+    animation: glow 2.5s ease-in-out infinite;
+}
+
+@keyframes glow {
+    0%, 100% { color: #fff; text-shadow: 0 0 15px #fddd25, 0 0 40px #ffcc00, 0 0 80px #ffcc00; }
+    50% { color: #fddd25; text-shadow: 0 0 25px #ffdd55, 0 0 60px #ffbb00, 0 0 100px #ffaa00; }
+}
+.greetings > span:nth-child(2) { animation-delay: .2s; }
+.greetings > span:nth-child(3) { animation-delay: .4s; }
+.greetings > span:nth-child(4) { animation-delay: .6s; }
+.greetings > span:nth-child(5) { animation-delay: .8s; }
+
+/* Mensaje descriptivo */
+.description {
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 1.5s ease forwards;
+    animation-delay: 1s;
+    color: #ffeb70;
+    text-shadow: 0 0 10px rgba(255, 255, 180, 0.8);
+}
+
+/* Botón dorado con glow */
+.button a {
+  display: inline-block;
+  text-decoration: none;
+  background: linear-gradient(90deg, #fddd25, #ffeb70);
+  color: #111;
+  padding: 15px 35px;
+  border-radius: 50px;
+  font-weight: bold;
+  font-size: 1.2rem;
+  transition: all 0.25s ease;
+  box-shadow: 0 0 20px rgba(253, 221, 37, 0.7), 
+              0 0 40px rgba(253, 221, 37, 0.4);
+
+  opacity: 0;
+  transform: translateY(20px);
+
+  /* ✅ Aparece con fadeInUp y luego empieza el pulso */
+  animation: fadeInUp 1.5s ease forwards;
+  animation-delay: 1.6s;
+}
+
+.button a.visible {
+  opacity: 1;
+  transform: translateY(0);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.button a:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 35px rgba(253, 221, 37, 1), 
+              0 0 60px rgba(253, 221, 37, 0.8);
+}
+
+/* Glow animado extra para el botón */
+@keyframes buttonGlow {
+    0%, 100% { box-shadow: 0 0 20px rgba(253, 221, 37, 0.8), 0 0 40px rgba(253, 221, 37, 0.5); }
+    50% { box-shadow: 0 0 35px rgba(253, 221, 37, 1), 0 0 70px rgba(253, 221, 37, 0.8); }
+}
+
+/* Mensaje sorpresa oculto */
+.extra-message {
+    margin-top: 25px;
+    font-size: 1.3rem;
+    color: #ffdf80;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    text-shadow: 0 0 12px rgba(255, 220, 100, 0.9);
+}
+
+/* Animaciones */
+@keyframes fadeInUp {
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.12); }
+}
+
+/* Reduce motion preference */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* Responsive */
+@media (max-width: 574px) {
+    .greetings { font-size: 3.5rem; }
+    .description { font-size: 1.2rem; }
+    .button a { padding: 12px 30px; font-size: 1rem; }
+    .extra-message { font-size: 1rem; }
+}
